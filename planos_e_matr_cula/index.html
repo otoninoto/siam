@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-br">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Planos e Matrícula | SIAM Combat Academy</title>
+<meta name="description" content="Escolha o seu plano de treinamento na SIAM Combat Academy e inicie sua jornada hoje mesmo. Matrícula rápida e 100% online."/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Inter:wght@400;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .red-glow:hover { 
+    box-shadow: 0 0 30px rgba(255, 46, 46, 0.25); 
+    border-color: #FF2E2E !important;
+  }
+  .glow-card { transition: all 0.3s ease; border: 1px solid #262626; }
+  .glow-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(255, 46, 46, 0.15); border-color: #FF2E2E; }
+</style>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "background": "#080808","surface": "#111111","surface-dim": "#080808",
+          "surface-container-lowest": "#050505","surface-container-low": "#0E0E0E",
+          "surface-container": "#141414","surface-container-high": "#1E1E1E",
+          "surface-container-highest": "#2D2D2D","on-surface": "#FFFFFF",
+          "on-surface-variant": "#A3A3A3","outline": "#444444","outline-variant": "#2C2C2C",
+          "primary": "#FF2E2E","on-primary": "#FFFFFF","primary-container": "#FF2E2E",
+          "on-primary-container": "#FFFFFF","secondary": "#A3A3A3","on-secondary": "#121212",
+          "secondary-container": "#2D2D2D","on-secondary-container": "#A3A3A3",
+        },
+        fontFamily: {
+          "headline-md": ["Montserrat"],"body-md": ["Inter"],"display-lg": ["Montserrat"],
+          "label-bold": ["Inter"],"headline-lg": ["Montserrat"],"body-lg": ["Inter"]
+        },
+        fontSize: {
+          "headline-md": ["24px", {"lineHeight":"1.3","fontWeight":"700"}],
+          "body-md": ["16px", {"lineHeight":"1.6","fontWeight":"400"}],
+          "display-lg": ["72px", {"lineHeight":"1.0","letterSpacing":"-0.04em","fontWeight":"900"}],
+          "display-lg-mobile": ["48px", {"lineHeight":"1.0","fontWeight":"900"}],
+          "label-bold": ["14px", {"lineHeight":"1","letterSpacing":"0.08em","fontWeight":"700"}],
+          "headline-lg": ["36px", {"lineHeight":"1.2","fontWeight":"700"}],
+          "body-lg": ["18px", {"lineHeight":"1.6","fontWeight":"400"}]
+        }
+      }
+    }
+  }
+</script>
+</head>
+<body class="bg-background text-on-surface font-body-md">
+
+<!-- Header -->
+<header class="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-16 py-4 bg-background/80 backdrop-blur-md border-b border-outline-variant">
+  <a href="../landing_page_siam_arena/code.html" class="font-headline-lg text-headline-lg uppercase italic tracking-tighter text-primary">SIAM</a>
+  <nav class="hidden md:flex gap-8">
+    <a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors" href="../nossas_modalidades/index.html">Modalidades</a>
+    <a class="font-label-bold text-label-bold text-primary border-b-2 border-primary pb-1" href="index.html">Planos</a>
+    <a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors" href="../landing_page_siam_arena/code.html#horarios">Horários</a>
+    <a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors" href="../landing_page_siam_arena/code.html#sobre">Sobre</a>
+  </nav>
+  <div class="flex gap-4">
+    <a href="../login/index.html" id="login-nav-btn" class="hidden md:block font-label-bold text-label-bold px-6 py-2 border border-outline hover:border-primary hover:bg-primary/10 transition-all">LOGIN</a>
+    <a href="index.html" class="bg-primary text-on-primary font-label-bold text-label-bold px-6 py-2 hover:bg-primary/90 transition-all">MATRICULE-SE</a>
+  </div>
+</header>
+
+<main class="pt-32 pb-24 px-16 max-w-screen-xl mx-auto">
+  <section class="text-center mb-16">
+    <span class="inline-block bg-primary/10 text-primary font-label-bold text-label-bold px-4 py-1 border-l-4 border-primary mb-6">PREÇOS E ASSINATURAS</span>
+    <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg uppercase leading-none mb-6">ESCOLHA SEU <span class="text-primary italic">COMBATE</span></h1>
+    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">Planos flexíveis desenvolvidos para atender desde iniciantes buscando saúde e disciplina até competidores profissionais.</p>
+  </section>
+
+  <!-- Planos Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+    <!-- Basic -->
+    <div class="glow-card bg-surface-container-low p-6 lg:p-8 border-t-4 border-outline flex flex-col justify-between">
+      <div>
+        <span class="text-on-surface-variant font-label-bold text-sm uppercase">PLANO GRIT</span>
+        <h3 class="text-lg sm:text-xl lg:text-2xl font-bold uppercase mt-2 tracking-tighter">INICIANTE</h3>
+        <p class="text-on-surface-variant text-sm mt-2">Ideal para começar e pegar o ritmo dos treinos.</p>
+        <div class="my-6">
+          <span class="font-display-lg text-4xl font-black text-primary">R$ 149</span>
+          <span class="text-on-surface-variant">/mês</span>
+        </div>
+        <ul class="space-y-4 border-t border-outline-variant pt-6 text-on-surface-variant">
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check</span> 2 aulas por semana</li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check</span> Acesso a 1 modalidade</li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check</span> Vestiários e armários</li>
+          <li class="flex items-center gap-2 text-neutral-600"><span class="material-symbols-outlined text-sm">close</span> Sem acesso livre à arena 24/7</li>
+        </ul>
+      </div>
+      <button onclick="selecionarPlano('Iniciante', 149)" class="w-full mt-8 border-2 border-outline-variant hover:bg-surface-container-high font-label-bold text-label-bold py-3 transition-all">SELECIONAR</button>
+    </div>
+
+    <!-- Medium -->
+    <div class="glow-card bg-surface-container-low p-6 lg:p-8 border-t-4 border-primary relative flex flex-col justify-between">
+      <div class="absolute -top-3 right-6 bg-primary text-on-primary font-label-bold text-xs px-3 py-1 uppercase">MAIS POPULAR</div>
+      <div>
+        <span class="text-primary font-label-bold text-sm uppercase">PLANO ARENA</span>
+        <h3 class="text-lg sm:text-xl lg:text-2xl font-bold uppercase mt-2 tracking-tighter">INTERMEDIÁRIO</h3>
+        <p class="text-on-surface-variant text-sm mt-2">Perfeito para quem deseja intensidade e consistência.</p>
+        <div class="my-6">
+          <span class="font-display-lg text-4xl font-black text-primary">R$ 229</span>
+          <span class="text-on-surface-variant">/mês</span>
+        </div>
+        <ul class="space-y-4 border-t border-outline-variant pt-6 text-on-surface-variant">
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check</span> Aulas ilimitadas</li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check</span> Muay Thai, Jiu-Jitsu e Boxe</li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check</span> Acesso livre à arena 24/7</li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check</span> 1 Avaliação física trimestral</li>
+        </ul>
+      </div>
+      <button onclick="selecionarPlano('Intermediário', 229)" class="w-full mt-8 bg-primary text-on-primary font-label-bold text-label-bold py-3 hover:brightness-110 transition-all">SELECIONAR</button>
+    </div>
+
+    <!-- Elite -->
+    <div class="glow-card bg-surface-container-low p-6 lg:p-8 border-t-4 border-outline flex flex-col justify-between">
+      <div>
+        <span class="text-on-surface-variant font-label-bold text-sm uppercase">PLANO SIAM</span>
+        <h3 class="text-lg sm:text-xl lg:text-2xl font-bold uppercase mt-2 tracking-tighter">ELITE PRO</h3>
+        <p class="text-on-surface-variant text-sm mt-2">Foco total em performance e competition profissional.</p>
+        <div class="my-6">
+          <span class="font-display-lg text-4xl font-black text-primary">R$ 349</span>
+          <span class="text-on-surface-variant">/mês</span>
+        </div>
+        <ul class="space-y-4 border-t border-outline-variant pt-6 text-on-surface-variant">
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check</span> Tudo do plano Intermediário</li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check</span> Treino personalizado com coach</li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check</span> Acompanhamento nutricional</li>
+          <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check</span> Acesso livre à sauna e fisioterapia</li>
+        </ul>
+      </div>
+      <button onclick="selecionarPlano('Elite Pro', 349)" class="w-full mt-8 border-2 border-outline-variant hover:bg-surface-container-high font-label-bold text-label-bold py-3 transition-all">SELECIONAR</button>
+    </div>
+  </div>
+
+  <!-- Form de Matrícula -->
+  <div id="checkout-section" class="bg-surface-container-low p-10 max-w-2xl mx-auto border border-outline-variant hidden">
+    <h2 class="font-headline-lg text-headline-lg uppercase mb-2">MATRÍCULA ONLINE</h2>
+    <p class="text-on-surface-variant mb-8">Plano Selecionado: <span id="plano-selecionado" class="text-primary font-bold">Nenhum</span> (<span id="plano-preco">R$ 0</span>/mês)</p>
+    
+    <form id="form-matricula" class="space-y-6" onsubmit="realizarMatricula(event)">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-label-bold text-on-surface-variant mb-2" for="nome">NOME COMPLETO</label>
+          <input required class="w-full bg-surface-container text-on-surface border-outline-variant focus:border-primary focus:ring-primary rounded-none" id="nome" type="text"/>
+        </div>
+        <div>
+          <label class="block text-sm font-label-bold text-on-surface-variant mb-2" for="email">E-MAIL</label>
+          <input required class="w-full bg-surface-container text-on-surface border-outline-variant focus:border-primary focus:ring-primary rounded-none" id="email" type="email"/>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-label-bold text-on-surface-variant mb-2" for="telefone">TELEFONE</label>
+          <input required class="w-full bg-surface-container text-on-surface border-outline-variant focus:border-primary focus:ring-primary rounded-none" id="telefone" type="tel" placeholder="(11) 99999-9999"/>
+        </div>
+        <div>
+          <label class="block text-sm font-label-bold text-on-surface-variant mb-2" for="cpf">CPF</label>
+          <input required class="w-full bg-surface-container text-on-surface border-outline-variant focus:border-primary focus:ring-primary rounded-none" id="cpf" type="text" placeholder="000.000.000-00"/>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-label-bold text-on-surface-variant mb-2">FORMA DE PAGAMENTO</label>
+        <div class="grid grid-cols-2 gap-4">
+          <label class="flex items-center gap-3 bg-surface-container p-4 border border-outline-variant cursor-pointer">
+            <input name="pagamento" type="radio" value="credito" checked class="text-primary focus:ring-primary"/>
+            Cartão de Crédito
+          </label>
+          <label class="flex items-center gap-3 bg-surface-container p-4 border border-outline-variant cursor-pointer">
+            <input name="pagamento" type="radio" value="pix" class="text-primary focus:ring-primary"/>
+            PIX
+          </label>
+        </div>
+      </div>
+
+      <button type="submit" class="w-full bg-primary text-on-primary font-headline-md text-lg py-4 hover:brightness-110 transition-all">CONCLUIR MATRÍCULA</button>
+    </form>
+  </div>
+</main>
+
+<footer class="w-full py-8 px-16 flex flex-col md:flex-row justify-between items-center gap-6 bg-surface-container-lowest border-t border-outline-variant">
+  <div class="font-headline-md text-headline-md italic text-primary">SIAM</div>
+  <p class="font-body-md text-body-md text-on-surface-variant opacity-80">© 2024 SIAM. SEM DOR, SEM GANHO.</p>
+</footer>
+
+<script>
+  // Check if user is logged in
+  const loggedInUser = localStorage.getItem('siam_logged_in_user');
+  if (loggedInUser) {
+    const loginBtn = document.getElementById('login-nav-btn');
+    if (loginBtn) {
+      loginBtn.textContent = 'PAINEL';
+      loginBtn.href = '../rea_do_aluno/index.html';
+    }
+  }
+
+  let selectedPlanName = '';
+  let selectedPlanPrice = 0;
+
+  function selecionarPlano(nome, preco) {
+    selectedPlanName = nome;
+    selectedPlanPrice = preco;
+    document.getElementById('checkout-section').classList.remove('hidden');
+    document.getElementById('plano-selecionado').innerText = nome;
+    document.getElementById('plano-preco').innerText = 'R$ ' + preco;
+    document.getElementById('checkout-section').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function realizarMatricula(event) {
+    event.preventDefault();
+    const nome = document.getElementById('nome').value.trim();
+    const email = document.getElementById('email').value.trim().toLowerCase();
+    const telefone = document.getElementById('telefone').value.trim();
+    const cpf = document.getElementById('cpf').value.trim();
+
+    let users = JSON.parse(localStorage.getItem('siam_users')) || [];
+    
+    // Check if user already exists
+    let user = users.find(u => u.email.toLowerCase() === email);
+    if (user) {
+      // Update plan for existing user
+      user.plan = selectedPlanName;
+      user.price = selectedPlanPrice;
+      if (!user.history) user.history = [];
+      user.history.unshift({
+        plan: `${selectedPlanName} (Mensal)`,
+        date: new Date().toLocaleDateString('pt-BR'),
+        value: `R$ ${selectedPlanPrice},00`,
+        status: 'Pago'
+      });
+    } else {
+      // Create new user with default password '123456'
+      user = {
+        name: nome,
+        nickname: nome.split(' ')[0],
+        email: email,
+        password: '123456',
+        plan: selectedPlanName,
+        price: selectedPlanPrice,
+        workouts: selectedPlanName === 'Iniciante' ? 'Muay Thai Básico' : (selectedPlanName === 'Intermediário' ? 'Muay Thai Elite' : 'MMA Pro / Coach Personalizado'),
+        history: [{
+          plan: `${selectedPlanName} (Mensal)`,
+          date: new Date().toLocaleDateString('pt-BR'),
+          value: `R$ ${selectedPlanPrice},00`,
+          status: 'Pago'
+        }]
+      };
+      users.push(user);
+    }
+
+    localStorage.setItem('siam_users', JSON.stringify(users));
+    localStorage.setItem('siam_logged_in_user', JSON.stringify(user));
+
+    alert(`Matrícula realizada com sucesso!\nSua senha provisória de acesso é: 123456\nRedirecionando para a Área do Aluno...`);
+    window.location.href = '../rea_do_aluno/index.html';
+  }
+</script>
+</body>
+</html>

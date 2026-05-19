@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="pt-br"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SIAM Combat Academy | Domine seus Limites</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&amp;family=Inter:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .red-glow-hover:hover {
+            box-shadow: 0 0 30px rgba(255, 46, 46, 0.25);
+            border-color: #FF2E2E !important;
+        }
+        .text-stroke {
+            -webkit-text-stroke: 1px rgba(255, 46, 46, 0.3);
+            color: transparent;
+        }
+        .skew-clip {
+            clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-on-surface": "#121212",
+                      "surface-bright": "#222222",
+                      "primary-fixed": "#FFDADA",
+                      "background": "#080808",
+                      "on-error-container": "#FFDADA",
+                      "on-secondary-container": "#A3A3A3",
+                      "on-primary": "#FFFFFF",
+                      "tertiary-fixed-dim": "#72d4ef",
+                      "error": "#FF8A8A",
+                      "primary-fixed-dim": "#FF8A8A",
+                      "error-container": "#93000a",
+                      "on-secondary-fixed-variant": "#2D2D2D",
+                      "on-surface-variant": "#A3A3A3",
+                      "surface-container-high": "#1E1E1E",
+                      "on-tertiary": "#003641",
+                      "on-tertiary-fixed-variant": "#004e5d",
+                      "on-secondary-fixed": "#121212",
+                      "on-primary-fixed": "#410002",
+                      "on-primary-fixed-variant": "#93000d",
+                      "surface-container": "#141414",
+                      "surface-variant": "#1E1E1E",
+                      "outline": "#444444",
+                      "secondary-fixed-dim": "#C8C6C5",
+                      "surface-dim": "#080808",
+                      "secondary": "#A3A3A3",
+                      "primary": "#FF2E2E",
+                      "surface": "#111111",
+                      "primary-container": "#FF2E2E",
+                      "surface-tint": "#FF2E2E",
+                      "tertiary-fixed": "#afecff",
+                      "surface-container-highest": "#2D2D2D",
+                      "on-tertiary-fixed": "#001f27",
+                      "outline-variant": "#2C2C2C",
+                      "inverse-surface": "#E5E2E1",
+                      "on-error": "#690005",
+                      "secondary-fixed": "#E5E2E1",
+                      "on-background": "#FFFFFF",
+                      "tertiary": "#72d4ef",
+                      "surface-container-low": "#0E0E0E",
+                      "on-surface": "#FFFFFF",
+                      "on-primary-container": "#FFFFFF",
+                      "on-tertiary-container": "#002e39",
+                      "secondary-container": "#2D2D2D",
+                      "tertiary-container": "#319db6",
+                      "inverse-primary": "#FF2E2E",
+                      "on-secondary": "#121212",
+                      "surface-container-lowest": "#050505"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-desktop": "64px",
+                      "gutter": "24px",
+                      "base": "8px",
+                      "margin-mobile": "16px",
+                      "container-max": "1280px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Montserrat"],
+                      "body-md": ["Inter"],
+                      "display-lg": ["Montserrat"],
+                      "display-lg-mobile": ["Montserrat"],
+                      "label-bold": ["Inter"],
+                      "headline-lg": ["Montserrat"],
+                      "body-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "display-lg": ["72px", {"lineHeight": "1.0", "letterSpacing": "-0.04em", "fontWeight": "900"}],
+                      "display-lg-mobile": ["48px", {"lineHeight": "1.0", "fontWeight": "900"}],
+                      "label-bold": ["14px", {"lineHeight": "1", "letterSpacing": "0.08em", "fontWeight": "700"}],
+                      "headline-lg": ["36px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary selection:text-on-primary">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-margin-desktop py-4 bg-background/80 backdrop-blur-md border-b border-outline-variant">
+<a href="#" class="font-headline-lg text-headline-lg uppercase italic tracking-tighter text-primary">SIAM</a>
+<nav class="hidden md:flex gap-8">
+<a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-all duration-300 ease-in-out active:scale-95" href="../nossas_modalidades/index.html">Modalidades</a>
+<a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors transition-all duration-300 ease-in-out active:scale-95" href="../planos_e_matr_cula/index.html">Planos</a>
+<a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors transition-all duration-300 ease-in-out active:scale-95" href="#horarios">Horários</a>
+<a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors transition-all duration-300 ease-in-out active:scale-95" href="#sobre">Sobre</a>
+</nav>
+<div class="flex gap-4">
+<a href="../login/index.html" id="login-nav-btn" class="hidden md:block font-label-bold text-label-bold px-6 py-2 border border-outline hover:border-primary hover:bg-primary/10 transition-all duration-300 ease-in-out active:scale-95 text-center flex items-center justify-center">LOGIN</a>
+<a href="../planos_e_matr_cula/index.html" class="bg-primary text-on-primary font-label-bold text-label-bold px-6 py-2 transition-all duration-300 ease-in-out active:scale-95 hover:bg-primary/90 text-center flex items-center justify-center">MATRICULE-SE</a>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative h-screen flex items-center pt-20 overflow-hidden"><img alt="Muay Thai fighters action" class="absolute inset-0 w-full h-full object-cover grayscale brightness-50" src="https://lh3.googleusercontent.com/aida/ADBb0uhG7WUc5Kih9vJTDNQ_z4rKJJlNgPtKsW64Oh2RF0zd7hTBB2462xHgxpWgvgxCTdYBopRWyFFg5Elwt-Iu3ci5mH_MCeUVqQgUlfO6cuIGxLoqZxX0E2X5YA-_UkN7WRaWxsxg_x2VIIm17uPhJ05__Rke4zkhHhloE7EHHlQKmVDD_md8zq-00ryzGylaM3jZuVg6pmABQeL2QC-6WwXLmGC_ooz-E9Gw1REZhbSkv9m4P1NQMrmqbgTU"/>
+<div class="relative z-10 px-margin-desktop max-w-container-max mx-auto w-full">
+<div class="max-w-2xl space-y-6">
+<span class="inline-block bg-primary/10 text-primary font-label-bold text-label-bold px-4 py-1 border-l-4 border-primary">DESPERTE SUA FORÇA INTERIOR</span>
+<h1 class="font-display-lg text-display-lg uppercase leading-none">DOMINE SEUS <br/><span class="text-primary italic">LIMITES</span></h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">Não é apenas sobre luta, é sobre disciplina. No SIAM, transformamos sua determinação em poder absoluto através de um treinamento de elite.</p>
+<div class="pt-8 flex flex-wrap gap-6">
+<a href="../planos_e_matr_cula/index.html" class="bg-primary text-on-primary font-label-bold text-label-bold px-10 py-4 text-lg hover:brightness-110 transition-all active:scale-95 text-center">MATRICULE-SE AGORA</a>
+<a href="../nossas_modalidades/index.html" class="border-2 border-white/20 hover:border-white transition-all font-label-bold text-label-bold px-10 py-4 text-lg active:scale-95 text-center">CONHECER MODALIDADES</a>
+</div>
+</div>
+</div>
+<div class="absolute bottom-10 left-margin-desktop hidden lg:flex gap-12 items-center">
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-primary">+500</span>
+<span class="font-label-bold text-label-bold text-on-surface-variant uppercase">Atletas Ativos</span>
+</div>
+<div class="w-px h-12 bg-outline-variant"></div>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-primary">15</span>
+<span class="font-label-bold text-label-bold text-on-surface-variant uppercase">Mestres Certificados</span>
+</div>
+<div class="w-px h-12 bg-outline-variant"></div>
+<div class="flex flex-col">
+<span class="font-headline-md text-headline-md text-primary">24/7</span>
+<span class="font-label-bold text-label-bold text-on-surface-variant uppercase">Acesso Arena</span>
+</div>
+</div>
+</section>
+<!-- Modalities (Bento Grid) -->
+<section class="py-24 px-margin-desktop max-w-container-max mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+<div>
+<h2 class="font-headline-lg text-headline-lg uppercase mb-4">Nossas <span class="text-primary italic">Modalidades</span></h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">Domine as artes do combate com instrutores de nível mundial. Cada treino é uma batalha contra si mesmo.</p>
+</div>
+<div class="text-stroke font-display-lg text-7xl hidden lg:block select-none">WARRIORS</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter h-[600px]">
+<div class="md:col-span-8 group relative overflow-hidden rounded-none">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale hover:grayscale-0" data-alt="A Muay Thai fighter training" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXTUxdoz0VWjfbiNzOf1oRugqF6bPr3TtBPM6v9WaS9n2A0VPajBmJF3-xDSqbboXbAJYng0VOHsSc2y-LeIIcJpWDc3R6FvpSgGdjPRuCvWvb5HoSgGHrNbY1KvurNGVCqPm2u_ie8ArZvqPgUYWCC3HzOLutU5Eg2XueKkMuym0VkFhp3tf8mxxYvc9E6MO6_ws89BcftrAG7kIZhKtw9k5-psJm6PQ3DlgaKkCwJu1f_qJthyCZtAavOrt6TbJo_z85vVfG4-TH"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-90 group-hover:from-primary/40 transition-colors"></div>
+<div class="absolute bottom-0 left-0 p-8">
+<h3 class="font-headline-lg text-headline-lg uppercase">MUAY THAI</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 max-w-md">A arte das oito armas. Potência, técnica e condicionamento cardiovascular extremo.</p>
+</div>
+</div>
+<div class="md:col-span-4 grid grid-rows-2 gap-gutter">
+<div class="group relative overflow-hidden rounded-none">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale hover:grayscale-0" data-alt="Jiu-Jitsu grappling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAim8ySVlMcVXjI2m6vwOcEiiTiRd0dvoCq_S9tkTGg0ee8v9iIvIDiMpcDH8odJgSn05qS4PWToZqDHCBwp8q5kmXsEJr8JF0qrwIoRGUn0V90KhzMWOTsEPZY8exbXCSdCIL9IR2eDvzqLZT0hhr0poJ9O7TJxFwTJkl-PHF35Nq7hLqJbMqWtK_rq030ee4d9jpd04XvIiKgYG83_Eh6AIIJ555yCHrH-E3w7SdOpEBTaraafE1oiQzU5OvfSQwAYYDfdRvvc_pV"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-90 group-hover:from-primary/40 transition-colors"></div>
+<div class="absolute bottom-0 left-0 p-6">
+<h3 class="font-headline-md text-headline-md uppercase">JIU-JITSU</h3>
+</div>
+</div>
+<div class="group relative overflow-hidden rounded-none">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 grayscale hover:grayscale-0" data-alt="Boxer punching bag" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyS9qz9ir47jIPiYO_P33rNF3AT-fB7f-VEaTPVOg6wkq1RyjeyoRaaJOZXPjrbBEFPA8uvAwiAYoMvPAGLJeY0fhmhmmfeexbUhoDZytAaMrV5Bo_byQ2diA-8MaDMJTPVnH8rD3EC4Sdv4y2VZs77KMiThvhM0ycVEZ5LO2-rsAupI93V4pAfgWTZxXBjECJdQH6RCr8trDDFNKUzaKTUwSds22oz5agSq3cerEU5Cx4C34oFP17PX6o_bXBkPU5WaiZOLU2yAGN"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-90 group-hover:from-primary/40 transition-colors"></div>
+<div class="absolute bottom-0 left-0 p-6">
+<h3 class="font-headline-md text-headline-md uppercase">BOXE</h3>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Why Train With Us -->
+<section class="bg-surface-container py-24">
+<div class="px-margin-desktop max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div class="relative">
+<div class="absolute -top-4 -left-4 w-24 h-24 border-t-4 border-l-4 border-primary"></div>
+<img class="w-full grayscale hover:grayscale-0 transition-all duration-500 shadow-2xl" data-alt="Fitness coach" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKRHre7QfoTbo14shDGyblgqcLhEnaMbHxpSn1ANzluajRSiCYuSJbyQ4WMZgie8IT52rCcG3XvwqY4ZdX5F-6LgxNFaCF06ia8-pTdII_-vWaEJCztTdhXDS7KzhgHoNR8JnrVLg35SM08J2hTyb4mthl_tRQco6TZ1n3xYsLc-8v7xGB2AG2DdRBaGeZnJxWBs8npcduMWE2CHwcBSlBn_2yGgO1kABJZVq0623oUXB2GY2ti33xES-ehrkw7Ijd8iCchQ0IRYic"/>
+<div class="absolute -bottom-10 -right-10 bg-primary p-8 hidden md:block">
+<p class="font-headline-md text-headline-md text-on-primary uppercase leading-tight italic">O MELHOR<br/>EQUIPAMENTO<br/>DO ESTADO</p>
+</div>
+</div>
+<div class="space-y-12">
+<h2 class="font-headline-lg text-headline-lg uppercase italic">POR QUE TREINAR NO <br class=""/><span class="text-primary not-italic">SIAM?</span></h2>
+<div class="space-y-8">
+<div class="flex gap-6">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="military_tech">military_tech</span>
+<div>
+<h4 class="font-headline-md text-headline-md mb-2 uppercase">ELITE DE INSTRUTORES</h4>
+<p class="text-on-surface-variant">Profissionais com experiência internacional e histórico de competições em alto nível.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="fitness_center">fitness_center</span>
+<div>
+<h4 class="font-headline-md text-headline-md mb-2 uppercase">INFRAESTRUTURA PREMIUM</h4>
+<p class="text-on-surface-variant">Equipamentos de última geração e áreas específicas para cada modalidade com tatames olímpicos.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="groups">groups</span>
+<div>
+<h4 class="font-headline-md text-headline-md mb-2 uppercase">COMUNIDADE FORTE</h4>
+<p class="text-on-surface-variant">Ambiente focado em respeito mútuo, onde todos se ajudam a atingir seus objetivos.</p>
+</div>
+</div>
+</div>
+<a href="../planos_e_matr_cula/index.html" class="bg-primary text-on-primary font-label-bold text-label-bold px-10 py-4 transition-all duration-300 hover:brightness-110 active:scale-95 inline-block">AGENDAR AULA EXPERIMENTAL</a>
+</div>
+</div>
+</section>
+
+<!-- Section: Horários -->
+<section id="horarios" class="py-24 px-margin-desktop max-w-container-max mx-auto border-t border-outline-variant/30">
+<h2 class="font-headline-lg text-headline-lg uppercase mb-12 text-center">Grade de <span class="text-primary italic">Horários</span></h2>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm text-on-surface-variant border-collapse min-w-[600px]">
+<thead>
+<tr class="border-b-2 border-outline-variant">
+<th class="py-4 font-label-bold uppercase">Horário</th>
+<th class="py-4 font-label-bold uppercase">Segunda</th>
+<th class="py-4 font-label-bold uppercase">Terça</th>
+<th class="py-4 font-label-bold uppercase">Quarta</th>
+<th class="py-4 font-label-bold uppercase">Quinta</th>
+<th class="py-4 font-label-bold uppercase">Sexta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-outline-variant/40">
+<td class="py-4 font-bold text-primary">07:00</td>
+<td class="py-4">Muay Thai</td>
+<td class="py-4">Jiu-Jitsu</td>
+<td class="py-4">Muay Thai</td>
+<td class="py-4">Jiu-Jitsu</td>
+<td class="py-4">Muay Thai</td>
+</tr>
+<tr class="border-b border-outline-variant/40">
+<td class="py-4 font-bold text-primary">12:00</td>
+<td class="py-4">Boxe</td>
+<td class="py-4">Muay Thai</td>
+<td class="py-4">Boxe</td>
+<td class="py-4">Muay Thai</td>
+<td class="py-4">Boxe</td>
+</tr>
+<tr class="border-b border-outline-variant/40">
+<td class="py-4 font-bold text-primary">19:30</td>
+<td class="py-4">Muay Thai Elite</td>
+<td class="py-4">Jiu-Jitsu Pro</td>
+<td class="py-4">Muay Thai Elite</td>
+<td class="py-4">Jiu-Jitsu Pro</td>
+<td class="py-4">MMA Pro</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- Section: Sobre -->
+<section id="sobre" class="bg-surface-container-low py-24 px-margin-desktop">
+<div class="max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+<div class="space-y-6">
+<h2 class="font-headline-lg text-headline-lg uppercase">Nossa <span class="text-primary italic">História</span></h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Fundada em 2018 com o propósito de elevar o nível das artes marciais no estado, a SIAM Combat Academy formou campeões e mudou a vida de centenas de alunos.</p>
+<p class="text-on-surface-variant">Nossa arena conta com mais de 1000m² dedicados à prática e ao aperfeiçoamento de lutas, equipada com o que há de melhor no mercado global. Aqui, o respeito mútuo, a dedicação absoluta e a disciplina militar guiam todos os treinos.</p>
+</div>
+<div class="relative overflow-hidden h-80 bg-surface-container-high border border-outline-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-8xl opacity-35">sports_kabaddi</span>
+<div class="absolute bottom-4 right-4 bg-primary text-on-primary font-label-bold text-xs px-3 py-1 uppercase">ESTRUTURA SIAM</div>
+</div>
+</div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-24 px-margin-desktop max-w-container-max mx-auto text-center overflow-hidden">
+<h2 class="font-headline-lg text-headline-lg uppercase mb-16 italic">MENTALIDADE DE <span class="text-primary not-italic">CAMPEÃO</span></h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<div class="bg-surface-container-low p-10 border-b-4 border-primary text-left red-glow-hover transition-all duration-300">
+<span class="material-symbols-outlined text-primary mb-6" data-icon="format_quote">format_quote</span>
+<p class="font-body-lg text-body-lg italic mb-8">"O SIAM mudou minha percepção de limite. Encontrei aqui não só uma academia, mas uma família que me empurra todos os dias."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-high overflow-hidden">
+<span class="material-symbols-outlined text-primary text-3xl flex items-center justify-center h-full">person</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold uppercase">Ricardo Santos</p>
+<p class="text-sm text-on-surface-variant">Atleta de Jiu-Jitsu</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-10 border-b-4 border-primary text-left red-glow-hover transition-all duration-300 transform md:-translate-y-6">
+<span class="material-symbols-outlined text-primary mb-6" data-icon="format_quote">format_quote</span>
+<p class="font-body-lg text-body-lg italic mb-8">"O SIAM treina corpo e mente. A disciplina exigida no tatame mudou minha postura no dia a dia."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-high overflow-hidden">
+<span class="material-symbols-outlined text-primary text-3xl flex items-center justify-center h-full">person</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold uppercase">Juliana Mendes</p>
+<p class="text-sm text-on-surface-variant">Praticante de Boxe</p>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-10 border-b-4 border-primary text-left red-glow-hover transition-all duration-300">
+<span class="material-symbols-outlined text-primary mb-6" data-icon="format_quote">format_quote</span>
+<p class="font-body-lg text-body-lg italic mb-8">"Instrutores altamente capacitados e ambiente focado na evolução constante. O melhor investimento que já fiz."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-high overflow-hidden">
+<span class="material-symbols-outlined text-primary text-3xl flex items-center justify-center h-full">person</span>
+</div>
+<div>
+<p class="font-label-bold text-label-bold uppercase">Carlos Oliveira</p>
+<p class="text-sm text-on-surface-variant">Aluno Muay Thai</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Final Section -->
+<section class="relative py-32 overflow-hidden bg-primary text-on-primary">
+<div class="absolute inset-0 opacity-10 pointer-events-none select-none">
+<div class="flex gap-4 rotate-12 -translate-x-20"><span class="font-display-lg text-9xl uppercase font-black">GRIT</span><span class="font-display-lg text-9xl uppercase font-black">SIAM</span><span class="font-display-lg text-9xl uppercase font-black">ARENA</span></div>
+<div class="flex gap-4 rotate-12 translate-x-20 mt-20">
+<span class="font-display-lg text-9xl uppercase font-black">NO PAIN</span>
+<span class="font-display-lg text-9xl uppercase font-black">NO GAIN</span>
+</div>
+</div>
+<div class="relative z-10 text-center px-margin-desktop max-w-2xl mx-auto space-y-10">
+<h2 class="font-display-lg text-display-lg-mobile md:text-display-lg uppercase italic tracking-tight">O PRÓXIMO NÍVEL COMEÇA <span class="underline">AGORA</span></h2>
+<p class="font-headline-md text-headline-md">Vagas limitadas para novas turmas.</p>
+<div class="flex flex-col md:flex-row gap-6 justify-center">
+<a href="../planos_e_matr_cula/index.html" class="bg-on-primary text-primary font-display-lg text-xl px-12 py-6 hover:bg-on-primary/90 transition-all active:scale-95 text-center">MATRICULE-SE</a>
+<a href="https://wa.me/5511999999999" target="_blank" class="border-4 border-on-primary text-on-primary font-display-lg text-xl px-12 py-6 hover:bg-on-primary/10 transition-all active:scale-95 text-center">WHATSAPP</a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-base px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter bg-surface-container-lowest border-t border-outline-variant">
+<div class="font-headline-md text-headline-md italic text-primary">SIAM</div>
+<div class="flex gap-8">
+<a class="font-label-bold text-label-bold text-on-surface-variant hover:text-on-surface transition-colors" href="#">Privacidade</a>
+<a class="font-label-bold text-label-bold text-on-surface-variant hover:text-on-surface transition-colors" href="#">Termos de Uso</a>
+<a class="font-label-bold text-label-bold text-on-surface-variant hover:text-on-surface transition-colors" href="#">FAQ</a>
+<a class="font-label-bold text-label-bold text-on-surface-variant hover:text-on-surface transition-colors" href="#">Contato</a>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-80">© 2024 SIAM. SEM DOR, SEM GANHO.</p>
+</footer>
+<script>
+        // Check if user is logged in
+        const loggedInUser = localStorage.getItem('siam_logged_in_user');
+        if (loggedInUser) {
+            const loginBtn = document.getElementById('login-nav-btn');
+            if (loginBtn) {
+                loginBtn.textContent = 'PAINEL';
+                loginBtn.href = '../rea_do_aluno/index.html';
+            }
+        }
+
+        // Micro-interactions and subtle parallax
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroImg = document.querySelector('section img');
+            if (heroImg) {
+                heroImg.style.transform = `translateY(${scrolled * 0.3}px)`;
+            }
+        });
+    </script>
+</body></html>

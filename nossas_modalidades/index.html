@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-br">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Modalidades | SIAM Combat Academy</title>
+<meta name="description" content="Conheça as modalidades de combate do SIAM: Muay Thai, Jiu-Jitsu, Boxe e MMA. Instrutores de elite, treinos de alto nível."/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Inter:wght@400;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .red-glow:hover { 
+    box-shadow: 0 0 30px rgba(255, 46, 46, 0.25); 
+    border-color: #FF2E2E !important;
+  }
+  .modal-card { transition: all 0.4s ease; border: 1px solid #262626; }
+  .modal-card:hover { border-color: #FF2E2E; }
+  .modal-card:hover .modal-img { transform: scale(1.08); filter: grayscale(0); }
+  .modal-img { transition: all 0.6s ease; filter: grayscale(1); }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+  .fade-up { animation: fadeUp 0.7s ease forwards; }
+</style>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "background": "#080808","surface": "#111111","surface-dim": "#080808",
+          "surface-container-lowest": "#050505","surface-container-low": "#0E0E0E",
+          "surface-container": "#141414","surface-container-high": "#1E1E1E",
+          "surface-container-highest": "#2D2D2D","on-surface": "#FFFFFF",
+          "on-surface-variant": "#A3A3A3","outline": "#444444","outline-variant": "#2C2C2C",
+          "primary": "#FF2E2E","on-primary": "#FFFFFF","primary-container": "#FF2E2E",
+          "on-primary-container": "#FFFFFF","secondary": "#A3A3A3","on-secondary": "#121212",
+          "secondary-container": "#2D2D2D","on-secondary-container": "#A3A3A3",
+        },
+        fontFamily: {
+          "headline-md": ["Montserrat"],"body-md": ["Inter"],"display-lg": ["Montserrat"],
+          "label-bold": ["Inter"],"headline-lg": ["Montserrat"],"body-lg": ["Inter"]
+        },
+        fontSize: {
+          "headline-md": ["24px", {"lineHeight":"1.3","fontWeight":"700"}],
+          "body-md": ["16px", {"lineHeight":"1.6","fontWeight":"400"}],
+          "display-lg": ["72px", {"lineHeight":"1.0","letterSpacing":"-0.04em","fontWeight":"900"}],
+          "display-lg-mobile": ["48px", {"lineHeight":"1.0","fontWeight":"900"}],
+          "label-bold": ["14px", {"lineHeight":"1","letterSpacing":"0.08em","fontWeight":"700"}],
+          "headline-lg": ["36px", {"lineHeight":"1.2","fontWeight":"700"}],
+          "body-lg": ["18px", {"lineHeight":"1.6","fontWeight":"400"}]
+        }
+      }
+    }
+  }
+</script>
+</head>
+<body class="bg-background text-on-surface font-body-md">
+
+<!-- Header -->
+<header class="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-16 py-4 bg-background/80 backdrop-blur-md border-b border-outline-variant">
+  <a href="../landing_page_siam_arena/code.html" class="font-headline-lg text-headline-lg uppercase italic tracking-tighter text-primary">SIAM</a>
+  <nav class="hidden md:flex gap-8">
+    <a class="font-label-bold text-label-bold text-primary border-b-2 border-primary pb-1" href="index.html">Modalidades</a>
+    <a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors" href="../planos_e_matr_cula/index.html">Planos</a>
+    <a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors" href="../landing_page_siam_arena/code.html#horarios">Horários</a>
+    <a class="font-label-bold text-label-bold text-on-surface-variant hover:text-primary transition-colors" href="../landing_page_siam_arena/code.html#sobre">Sobre</a>
+  </nav>
+  <div class="flex gap-4">
+    <a href="../login/index.html" id="login-nav-btn" class="hidden md:block font-label-bold text-label-bold px-6 py-2 border border-outline hover:border-primary hover:bg-primary/10 transition-all">LOGIN</a>
+    <a href="../planos_e_matr_cula/index.html" class="bg-primary text-on-primary font-label-bold text-label-bold px-6 py-2 hover:bg-primary/90 transition-all">MATRICULE-SE</a>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="relative pt-32 pb-20 px-16 max-w-screen-xl mx-auto">
+    <div class="fade-up">
+      <span class="inline-block bg-primary/10 text-primary font-label-bold text-label-bold px-4 py-1 border-l-4 border-primary mb-6">NOSSAS DISCIPLINAS</span>
+      <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg uppercase leading-none mb-6">DOMINE A <span class="text-primary italic">ARTE</span><br/>DO COMBATE</h1>
+      <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Cada modalidade é um caminho para a transformação. Escolha a sua luta e comece a jornada com mestres que já pisaram no ringue.</p>
+    </div>
+  </section>
+
+  <!-- Modalidades Grid -->
+  <section class="px-16 max-w-screen-xl mx-auto pb-24 space-y-6">
+
+    <!-- Muay Thai -->
+    <div class="modal-card group grid md:grid-cols-2 bg-surface-container-low overflow-hidden red-glow">
+      <div class="relative overflow-hidden h-80 md:h-auto">
+        <img class="modal-img w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXTUxdoz0VWjfbiNzOf1oRugqF6bPr3TtBPM6v9WaS9n2A0VPajBmJF3-xDSqbboXbAJYng0VOHsSc2y-LeIIcJpWDc3R6FvpSgGdjPRuCvWvb5HoSgGHrNbY1KvurNGVCqPm2u_ie8ArZvqPgUYWCC3HzOLutU5Eg2XueKkMuym0VkFhp3tf8mxxYvc9E6MO6_ws89BcftrAG7kIZhKtw9k5-psJm6PQ3DlgaKkCwJu1f_qJthyCZtAavOrt6TbJo_z85vVfG4-TH" alt="Muay Thai"/>
+        <div class="absolute top-4 left-4 bg-primary text-on-primary font-label-bold text-label-bold px-3 py-1">MAIS POPULAR</div>
+      </div>
+      <div class="p-10 flex flex-col justify-center space-y-6">
+        <div>
+          <span class="text-primary font-label-bold text-label-bold uppercase tracking-widest">Arte das 8 Armas</span>
+          <h2 class="font-headline-lg text-headline-lg uppercase mt-2">MUAY THAI</h2>
+        </div>
+        <p class="text-on-surface-variant">A arte marcial tailandesa que utiliza punhos, cotovelos, joelhos e canelas como armas. Potência explosiva, técnica refinada e condicionamento cardiovascular de elite.</p>
+        <div class="grid grid-cols-3 gap-4 border-t border-outline-variant pt-6">
+          <div><p class="text-primary font-headline-md text-headline-md">8</p><p class="text-on-surface-variant text-sm uppercase">Turmas/Semana</p></div>
+          <div><p class="text-primary font-headline-md text-headline-md">4</p><p class="text-on-surface-variant text-sm uppercase">Instrutores</p></div>
+          <div><p class="text-primary font-headline-md text-headline-md">Todos</p><p class="text-on-surface-variant text-sm uppercase">Níveis</p></div>
+        </div>
+        <a href="../planos_e_matr_cula/index.html" class="inline-block bg-primary text-on-primary font-label-bold text-label-bold px-8 py-3 hover:brightness-110 transition-all text-center">COMEÇAR AGORA</a>
+      </div>
+    </div>
+
+    <!-- Jiu-Jitsu -->
+    <div class="modal-card group grid md:grid-cols-2 bg-surface-container-low overflow-hidden red-glow">
+      <div class="p-10 flex flex-col justify-center space-y-6 order-2 md:order-1">
+        <div>
+          <span class="text-primary font-label-bold text-label-bold uppercase tracking-widest">Arte Suave</span>
+          <h2 class="font-headline-lg text-headline-lg uppercase mt-2">JIU-JITSU</h2>
+        </div>
+        <p class="text-on-surface-variant">A arte do grappling que ensina como um menor pode vencer um maior através de alavancas e finalizações. Xadrez no tatame, com o corpo como peça.</p>
+        <div class="grid grid-cols-3 gap-4 border-t border-outline-variant pt-6">
+          <div><p class="text-primary font-headline-md text-headline-md">6</p><p class="text-on-surface-variant text-sm uppercase">Turmas/Semana</p></div>
+          <div><p class="text-primary font-headline-md text-headline-md">3</p><p class="text-on-surface-variant text-sm uppercase">Faixas-Pretas</p></div>
+          <div><p class="text-primary font-headline-md text-headline-md">Gi/NoGi</p><p class="text-on-surface-variant text-sm uppercase">Modalidade</p></div>
+        </div>
+        <a href="../planos_e_matr_cula/index.html" class="inline-block bg-primary text-on-primary font-label-bold text-label-bold px-8 py-3 hover:brightness-110 transition-all text-center">COMEÇAR AGORA</a>
+      </div>
+      <div class="relative overflow-hidden h-80 md:h-auto order-1 md:order-2">
+        <img class="modal-img w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAim8ySVlMcVXjI2m6vwOcEiiTiRd0dvoCq_S9tkTGg0ee8v9iIvIDiMpcDH8odJgSn05qS4PWToZqDHCBwp8q5kmXsEJr8JF0qrwIoRGUn0V90KhzMWOTsEPZY8exbXCSdCIL9IR2eDvzqLZT0hhr0poJ9O7TJxFwTJkl-PHF35Nq7hLqJbMqWtK_rq030ee4d9jpd04XvIiKgYG83_Eh6AIIJ555yCHrH-E3w7SdOpEBTaraafE1oiQzU5OvfSQwAYYDfdRvvc_pV" alt="Jiu-Jitsu"/>
+      </div>
+    </div>
+
+    <!-- Boxe -->
+    <div class="modal-card group grid md:grid-cols-2 bg-surface-container-low overflow-hidden red-glow">
+      <div class="relative overflow-hidden h-80 md:h-auto">
+        <img class="modal-img w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyS9qz9ir47jIPiYO_P33rNF3AT-fB7f-VEaTPVOg6wkq1RyjeyoRaaJOZXPjrbBEFPA8uvAwiAYoMvPAGLJeY0fhmhmmfeexbUhoDZytAaMrV5Bo_byQ2diA-8MaDMJTPVnH8rD3EC4Sdv4y2VZs77KMiThvhM0ycVEZ5LO2-rsAupI93V4pAfgWTZxXBjECJdQH6RCr8trDDFNKUzaKTUwSds22oz5agSq3cerEU5Cx4C34oFP17PX6o_bXBkPU5WaiZOLU2yAGN" alt="Boxe"/>
+      </div>
+      <div class="p-10 flex flex-col justify-center space-y-6">
+        <div>
+          <span class="text-primary font-label-bold text-label-bold uppercase tracking-widest">Sweet Science</span>
+          <h2 class="font-headline-lg text-headline-lg uppercase mt-2">BOXE</h2>
+        </div>
+        <p class="text-on-surface-variant">O esporte mais técnico dos ringues. Defesa, esquiva, jogo de pernas e nocautes. Aprenda a ciência por trás de cada soco com campeões regionais.</p>
+        <div class="grid grid-cols-3 gap-4 border-t border-outline-variant pt-6">
+          <div><p class="text-primary font-headline-md text-headline-md">5</p><p class="text-on-surface-variant text-sm uppercase">Turmas/Semana</p></div>
+          <div><p class="text-primary font-headline-md text-headline-md">2</p><p class="text-on-surface-variant text-sm uppercase">Ex-Campeões</p></div>
+          <div><p class="text-primary font-headline-md text-headline-md">Iniciante+</p><p class="text-on-surface-variant text-sm uppercase">Nível</p></div>
+        </div>
+        <a href="../planos_e_matr_cula/index.html" class="inline-block bg-primary text-on-primary font-label-bold text-label-bold px-8 py-3 hover:brightness-110 transition-all text-center">COMEÇAR AGORA</a>
+      </div>
+    </div>
+
+    <!-- MMA -->
+    <div class="modal-card group grid md:grid-cols-2 bg-surface-container-low overflow-hidden red-glow">
+      <div class="p-10 flex flex-col justify-center space-y-6 order-2 md:order-1">
+        <div>
+          <span class="text-primary font-label-bold text-label-bold uppercase tracking-widest">Artes Marciais Mistas</span>
+          <h2 class="font-headline-lg text-headline-lg uppercase mt-2">MMA</h2>
+        </div>
+        <p class="text-on-surface-variant">A fusão de todas as artes em uma. Stand-up, clinch e ground. Treine como os profissionais do UFC com periodização e planejamento de carreira atlética.</p>
+        <div class="grid grid-cols-3 gap-4 border-t border-outline-variant pt-6">
+          <div><p class="text-primary font-headline-md text-headline-md">4</p><p class="text-on-surface-variant text-sm uppercase">Turmas/Semana</p></div>
+          <div><p class="text-primary font-headline-md text-headline-md">Avançado</p><p class="text-on-surface-variant text-sm uppercase">Pré-Requisito</p></div>
+          <div><p class="text-primary font-headline-md text-headline-md">Pro</p><p class="text-on-surface-variant text-sm uppercase">Nível</p></div>
+        </div>
+        <a href="../planos_e_matr_cula/index.html" class="inline-block bg-primary text-on-primary font-label-bold text-label-bold px-8 py-3 hover:brightness-110 transition-all text-center">COMEÇAR AGORA</a>
+      </div>
+      <div class="relative overflow-hidden h-80 md:h-auto order-1 md:order-2">
+        <img class="modal-img w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXTUxdoz0VWjfbiNzOf1oRugqF6bPr3TtBPM6v9WaS9n2A0VPajBmJF3-xDSqbboXbAJYng0VOHsSc2y-LeIIcJpWDc3R6FvpSgGdjPRuCvWvb5HoSgGHrNbY1KvurNGVCqPm2u_ie8ArZvqPgUYWCC3HzOLutU5Eg2XueKkMuym0VkFhp3tf8mxxYvc9E6MO6_ws89BcftrAG7kIZhKtw9k5-psJm6PQ3DlgaKkCwJu1f_qJthyCZtAavOrt6TbJo_z85vVfG4-TH" alt="MMA"/>
+        <div class="absolute inset-0 bg-primary/20"></div>
+        <div class="absolute top-4 left-4 bg-on-primary text-primary font-label-bold text-label-bold px-3 py-1">EM BREVE</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Horários CTA -->
+  <section class="bg-surface-container py-20 px-16">
+    <div class="max-w-screen-xl mx-auto flex flex-col md:flex-row items-center justify-between gap-10">
+      <div>
+        <h2 class="font-headline-lg text-headline-lg uppercase italic mb-4">PRONTO PARA <span class="text-primary not-italic">COMEÇAR?</span></h2>
+        <p class="text-on-surface-variant max-w-lg">Agende uma aula experimental gratuita e sinta a energia do SIAM sem compromisso.</p>
+      </div>
+      <div class="flex gap-4 flex-wrap">
+        <a href="../planos_e_matr_cula/index.html" class="bg-primary text-on-primary font-label-bold text-label-bold px-10 py-4 hover:brightness-110 transition-all">VER PLANOS</a>
+        <a href="https://wa.me/5511999999999" target="_blank" class="border-2 border-outline-variant font-label-bold text-label-bold px-10 py-4 hover:bg-surface-container-high transition-all">WHATSAPP</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="w-full py-8 px-16 flex flex-col md:flex-row justify-between items-center gap-6 bg-surface-container-lowest border-t border-outline-variant">
+  <div class="font-headline-md text-headline-md italic text-primary">SIAM</div>
+  <div class="flex gap-8">
+    <a class="font-label-bold text-label-bold text-on-surface-variant hover:text-on-surface transition-colors" href="#">Privacidade</a>
+    <a class="font-label-bold text-label-bold text-on-surface-variant hover:text-on-surface transition-colors" href="#">Termos de Uso</a>
+    <a class="font-label-bold text-label-bold text-on-surface-variant hover:text-on-surface transition-colors" href="#">FAQ</a>
+    <a class="font-label-bold text-label-bold text-on-surface-variant hover:text-on-surface transition-colors" href="#">Contato</a>
+  </div>
+  <p class="font-body-md text-body-md text-on-surface-variant opacity-80">© 2024 SIAM. SEM DOR, SEM GANHO.</p>
+</footer>
+
+<script>
+  // Check if user is logged in
+  const loggedInUser = localStorage.getItem('siam_logged_in_user');
+  if (loggedInUser) {
+    const loginBtn = document.getElementById('login-nav-btn');
+    if (loginBtn) {
+      loginBtn.textContent = 'PAINEL';
+      loginBtn.href = '../rea_do_aluno/index.html';
+    }
+  }
+</script>
+
+</body>
+</html>

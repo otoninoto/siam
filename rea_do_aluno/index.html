@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-br">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Área do Aluno | SIAM Combat Academy</title>
+<meta name="description" content="Acesse seus treinos, acompanhe sua frequência e gerencie suas matrículas na SIAM Combat Academy."/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Inter:wght@400;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+  .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  .red-glow-hover:hover { 
+    box-shadow: 0 0 30px rgba(255, 46, 46, 0.25); 
+    border-color: #FF2E2E !important;
+  }
+</style>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        colors: {
+          "background": "#080808","surface": "#111111","surface-dim": "#080808",
+          "surface-container-lowest": "#050505","surface-container-low": "#0E0E0E",
+          "surface-container": "#141414","surface-container-high": "#1E1E1E",
+          "surface-container-highest": "#2D2D2D","on-surface": "#FFFFFF",
+          "on-surface-variant": "#A3A3A3","outline": "#444444","outline-variant": "#2C2C2C",
+          "primary": "#FF2E2E","on-primary": "#FFFFFF","primary-container": "#FF2E2E",
+          "on-primary-container": "#FFFFFF","secondary": "#A3A3A3","on-secondary": "#121212",
+          "secondary-container": "#2D2D2D","on-secondary-container": "#A3A3A3",
+        },
+        fontFamily: {
+          "headline-md": ["Montserrat"],"body-md": ["Inter"],"display-lg": ["Montserrat"],
+          "label-bold": ["Inter"],"headline-lg": ["Montserrat"],"body-lg": ["Inter"]
+        },
+        fontSize: {
+          "headline-md": ["24px", {"lineHeight":"1.3","fontWeight":"700"}],
+          "body-md": ["16px", {"lineHeight":"1.6","fontWeight":"400"}],
+          "display-lg": ["72px", {"lineHeight":"1.0","letterSpacing":"-0.04em","fontWeight":"900"}],
+          "display-lg-mobile": ["48px", {"lineHeight":"1.0","fontWeight":"900"}],
+          "label-bold": ["14px", {"lineHeight":"1","letterSpacing":"0.08em","fontWeight":"700"}],
+          "headline-lg": ["36px", {"lineHeight":"1.2","fontWeight":"700"}],
+          "body-lg": ["18px", {"lineHeight":"1.6","fontWeight":"400"}]
+        }
+      }
+    }
+  }
+</script>
+</head>
+<body class="bg-background text-on-surface font-body-md flex h-screen overflow-hidden">
+
+<!-- Sidebar -->
+<aside class="w-80 bg-surface-container-lowest border-r border-outline-variant p-6 flex flex-col justify-between h-full">
+  <div class="space-y-8">
+    <div class="font-display-lg text-headline-lg uppercase italic tracking-tighter text-primary">DASHBOARD</div>
+    
+    <!-- Profile Widget -->
+    <div class="flex items-center gap-4 bg-surface-container-low p-4 border border-outline-variant">
+      <div class="w-12 h-12 rounded-full overflow-hidden bg-primary/20 flex items-center justify-center">
+        <span class="material-symbols-outlined text-primary text-3xl">sports_martial_arts</span>
+      </div>
+      <div>
+        <h4 id="sidebar-user-name" class="font-label-bold text-sm uppercase">Carregando...</h4>
+        <p id="sidebar-user-workout" class="text-xs text-on-surface-variant uppercase">Próximo Treino: ...</p>
+      </div>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="flex flex-col gap-2">
+      <button onclick="switchTab('treino')" id="tab-btn-treino" class="tab-btn flex items-center gap-4 w-full p-4 font-label-bold text-left bg-primary text-white rounded-none transition-all">
+        <span class="material-symbols-outlined">fitness_center</span> Treino
+      </button>
+      <button onclick="switchTab('progresso')" id="tab-btn-progresso" class="tab-btn flex items-center gap-4 w-full p-4 font-label-bold text-left text-on-surface-variant hover:text-primary transition-all">
+        <span class="material-symbols-outlined">trending_up</span> Progresso
+      </button>
+      <button onclick="switchTab('pagamentos')" id="tab-btn-pagamentos" class="tab-btn flex items-center gap-4 w-full p-4 font-label-bold text-left text-on-surface-variant hover:text-primary transition-all">
+        <span class="material-symbols-outlined">credit_card</span> Pagamentos
+      </button>
+      <button onclick="switchTab('perfil')" id="tab-btn-perfil" class="tab-btn flex items-center gap-4 w-full p-4 font-label-bold text-left text-on-surface-variant hover:text-primary transition-all">
+        <span class="material-symbols-outlined">person</span> Perfil
+      </button>
+    </nav>
+  </div>
+
+  <div class="space-y-4">
+    <button onclick="handleLogout()" class="flex items-center gap-4 w-full p-4 font-label-bold text-on-surface-variant hover:text-primary transition-all text-left">
+      <span class="material-symbols-outlined">logout</span> Sair
+    </button>
+    <button onclick="reservarAula()" class="w-full bg-primary/20 hover:bg-primary hover:text-white text-primary font-label-bold py-4 transition-all uppercase tracking-wider border border-primary">RESERVAR AULA</button>
+  </div>
+</aside>
+
+<!-- Main Workspace -->
+<main class="flex-1 flex flex-col h-full overflow-y-auto bg-background p-10">
+
+  <!-- TAB: TREINO (DASHBOARD PRINCIPAL) -->
+  <div id="tab-content-treino" class="tab-content space-y-10">
+    <div>
+      <h1 class="font-display-lg text-4xl uppercase">BEM-VINDO DE VOLTA, <span id="header-user-nickname" class="text-primary italic">CAMPEÃO</span></h1>
+      <p class="text-on-surface-variant mt-2 max-w-xl">A disciplina é a ponte entre metas e realizações. Hoje é dia de superar seus limites no tatame.</p>
+    </div>
+
+    <!-- Banner Principal de Treino -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div class="lg:col-span-2 relative overflow-hidden bg-surface-container-low p-8 border border-outline-variant flex flex-col justify-between min-h-[300px] red-glow-hover transition-all">
+        <div>
+          <span class="bg-primary/25 text-primary font-label-bold text-xs px-3 py-1 uppercase">TREINO DO DIA</span>
+          <h2 id="card-user-workout" class="font-display-lg text-3xl uppercase mt-4">MUAY THAI ELITE</h2>
+          <p class="text-on-surface-variant mt-2">Foco em combinações de cotovelo e clinch.</p>
+        </div>
+        <div class="flex items-center justify-between border-t border-outline-variant pt-6 mt-6">
+          <div class="flex gap-8">
+            <div>
+              <p class="text-xs text-on-surface-variant uppercase">Horário</p>
+              <p class="font-headline-md text-lg text-primary">19:30</p>
+            </div>
+            <div>
+              <p class="text-xs text-on-surface-variant uppercase">Instrutor</p>
+              <p class="font-headline-md text-lg">Professor Kadu</p>
+            </div>
+          </div>
+          <button onclick="iniciarTreino()" class="w-12 h-12 bg-primary text-on-primary rounded-full flex items-center justify-center hover:brightness-110 active:scale-95 transition-all">
+            <span class="material-symbols-outlined">play_arrow</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Widget Frequencia -->
+      <div class="bg-surface-container-low p-8 border border-outline-variant flex flex-col justify-between">
+        <div>
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="font-label-bold text-sm uppercase text-on-surface-variant">FREQUÊNCIA SEMANAL</h3>
+            <span class="material-symbols-outlined text-primary">calendar_today</span>
+          </div>
+          <div class="flex justify-between text-center gap-2 mb-6">
+            <div><span class="block w-8 h-8 rounded-full bg-primary/20 text-xs font-bold flex items-center justify-center">S</span><span class="text-[10px] text-on-surface-variant">✓</span></div>
+            <div><span class="block w-8 h-8 rounded-full bg-primary text-on-primary text-xs font-bold flex items-center justify-center">T</span><span class="text-[10px] text-primary">✓</span></div>
+            <div><span class="block w-8 h-8 rounded-full bg-primary text-on-primary text-xs font-bold flex items-center justify-center">Q</span><span class="text-[10px] text-primary">✓</span></div>
+            <div><span class="block w-8 h-8 rounded-full bg-primary/20 text-xs font-bold flex items-center justify-center">Q</span><span class="text-[10px] text-on-surface-variant">-</span></div>
+            <div><span class="block w-8 h-8 rounded-full bg-primary text-on-primary text-xs font-bold flex items-center justify-center">S</span><span class="text-[10px] text-primary">✓</span></div>
+            <div><span class="block w-8 h-8 rounded-full bg-primary text-on-primary text-xs font-bold flex items-center justify-center">S</span><span class="text-[10px] text-primary">✓</span></div>
+          </div>
+        </div>
+        <p class="text-xs text-on-surface-variant italic font-semibold border-t border-outline-variant pt-4">"Você treinou 4 dias esta semana. Continue assim!"</p>
+      </div>
+    </div>
+
+    <!-- Avisos da Arena -->
+    <div class="space-y-6">
+      <div class="flex justify-between items-end">
+        <h3 class="font-headline-md text-xl uppercase italic">AVISOS DA ARENA</h3>
+        <button class="text-xs text-primary font-label-bold hover:underline">VER TODOS</button>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-surface-container-low p-6 border-l-4 border-primary">
+          <span class="text-[10px] text-on-surface-variant uppercase font-bold tracking-wider">EVENTO | Há 2 horas</span>
+          <h4 class="font-label-bold text-sm uppercase mt-2">Graduação de Jiu-Jitsu</h4>
+          <p class="text-xs text-on-surface-variant mt-2">Preparem-se! A cerimônia de troca de faixas será no próximo sábado às 10h.</p>
+        </div>
+        <div class="bg-surface-container-low p-6 border-l-4 border-outline">
+          <span class="text-[10px] text-on-surface-variant uppercase font-bold tracking-wider">MANUTENÇÃO | Ontem</span>
+          <h4 class="font-label-bold text-sm uppercase mt-2">Nova Área de Sparring</h4>
+          <p class="text-xs text-on-surface-variant mt-2">Finalizamos a reforma do setor norte. Novos tatames de alta densidade instalados.</p>
+        </div>
+        <div class="bg-surface-container-low p-6 border-l-4 border-outline">
+          <span class="text-[10px] text-on-surface-variant uppercase font-bold tracking-wider">LOJA | Há 3 dias</span>
+          <h4 class="font-label-bold text-sm uppercase mt-2">Novas Luvas Iron Grit</h4>
+          <p class="text-xs text-on-surface-variant mt-2">Chegou o novo estoque de luvas de 14oz e 16oz com design exclusivo da arena.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: PROGRESSO -->
+  <div id="tab-content-progresso" class="tab-content hidden space-y-8">
+    <div>
+      <h1 class="font-display-lg text-4xl uppercase">MEU <span class="text-primary italic">PROGRESSO</span></h1>
+      <p class="text-on-surface-variant mt-2">Acompanhe suas evoluções e metas registradas.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="bg-surface-container-low p-6 border border-outline-variant">
+        <h3 class="font-headline-md text-lg uppercase mb-4">Métricas Corporais</h3>
+        <ul class="space-y-4 text-sm text-on-surface-variant">
+          <li class="flex justify-between border-b border-outline-variant pb-2"><span>Peso Corporal</span> <span class="text-primary font-bold">78 kg</span></li>
+          <li class="flex justify-between border-b border-outline-variant pb-2"><span>Percentual de Gordura</span> <span class="text-primary font-bold">12.5%</span></li>
+          <li class="flex justify-between border-b border-outline-variant pb-2"><span>Massa Magra</span> <span class="text-primary font-bold">68.2 kg</span></li>
+        </ul>
+      </div>
+      <div class="bg-surface-container-low p-6 border border-outline-variant">
+        <h3 class="font-headline-md text-lg uppercase mb-4">Graduações & Faixas</h3>
+        <ul class="space-y-4 text-sm text-on-surface-variant">
+          <li class="flex justify-between border-b border-outline-variant pb-2"><span>Jiu-Jitsu</span> <span class="text-primary font-bold">Faixa Azul (2 Graus)</span></li>
+          <li class="flex justify-between border-b border-outline-variant pb-2"><span>Muay Thai</span> <span class="text-primary font-bold">Kruang Vermelho/Branco</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: PAGAMENTOS -->
+  <div id="tab-content-pagamentos" class="tab-content hidden space-y-8">
+    <div>
+      <h1 class="font-display-lg text-4xl uppercase">MEUS <span class="text-primary italic">PAGAMENTOS</span></h1>
+      <p class="text-on-surface-variant mt-2">Faturas e histórico de assinaturas.</p>
+    </div>
+    <div class="bg-surface-container-low p-8 border border-outline-variant">
+      <h3 class="font-headline-md text-lg uppercase mb-6">Faturas</h3>
+      <table class="w-full text-left text-sm text-on-surface-variant">
+        <thead>
+          <tr class="border-b border-outline-variant pb-2">
+            <th class="py-2">Plano</th>
+            <th class="py-2">Data de Vencimento</th>
+            <th class="py-2">Valor</th>
+            <th class="py-2">Status</th>
+          </tr>
+        </thead>
+        <tbody id="payment-history-rows">
+          <tr class="border-b border-outline-variant/50">
+            <td class="py-4">Intermediário (Mensal)</td>
+            <td class="py-4">05/06/2026</td>
+            <td class="py-4">R$ 229,00</td>
+            <td class="py-4"><span class="text-emerald-500 font-bold uppercase">Pago</span></td>
+          </tr>
+          <tr class="border-b border-outline-variant/50">
+            <td class="py-4">Intermediário (Mensal)</td>
+            <td class="py-4">05/05/2026</td>
+            <td class="py-4">R$ 229,00</td>
+            <td class="py-4"><span class="text-emerald-500 font-bold uppercase">Pago</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB: PERFIL -->
+  <div id="tab-content-perfil" class="tab-content hidden space-y-8">
+    <div>
+      <h1 class="font-display-lg text-4xl uppercase">MEU <span class="text-primary italic">PERFIL</span></h1>
+      <p class="text-on-surface-variant mt-2">Altere suas informações de cadastro.</p>
+    </div>
+    <form class="bg-surface-container-low p-8 border border-outline-variant max-w-2xl space-y-6" onsubmit="handleUpdateProfile(event)">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div>
+          <label class="block text-sm font-label-bold text-on-surface-variant mb-2" for="profile-name">Nome</label>
+          <input required id="profile-name" class="w-full bg-surface text-on-surface border-outline-variant rounded-none p-3 focus:ring-primary focus:border-primary" type="text" value="Alex Silva"/>
+        </div>
+        <div>
+          <label class="block text-sm font-label-bold text-on-surface-variant mb-2" for="profile-nickname">Apelido</label>
+          <input required id="profile-nickname" class="w-full bg-surface text-on-surface border-outline-variant rounded-none p-3 focus:ring-primary focus:border-primary" type="text" value="Grit"/>
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-label-bold text-on-surface-variant mb-2" for="profile-email">E-mail</label>
+        <input required id="profile-email" class="w-full bg-surface text-on-surface border-outline-variant rounded-none p-3 focus:ring-primary focus:border-primary" type="email" value="alex.grit@email.com"/>
+      </div>
+      <button type="submit" class="bg-primary text-white font-label-bold px-8 py-3 hover:brightness-110 transition-all">Salvar Alterações</button>
+    </form>
+  </div>
+
+</main>
+
+<script>
+  // Session Guard
+  let currentUser = JSON.parse(localStorage.getItem('siam_logged_in_user'));
+  if (!currentUser) {
+    window.location.href = '../login/index.html';
+  }
+
+  // Render User Details on Page Load
+  document.addEventListener('DOMContentLoaded', () => {
+    renderUserData();
+  });
+
+  function renderUserData() {
+    if (!currentUser) return;
+    
+    // Sidebar
+    document.getElementById('sidebar-user-name').innerText = currentUser.name + (currentUser.nickname ? ` "${currentUser.nickname}"` : '');
+    document.getElementById('sidebar-user-workout').innerText = `Plano: ${currentUser.plan}`;
+    
+    // Dashboard Welcome
+    document.getElementById('header-user-nickname').innerText = (currentUser.nickname || currentUser.name.split(' ')[0]).toUpperCase();
+    
+    // Training Card
+    document.getElementById('card-user-workout').innerText = (currentUser.workouts || 'AULA EXPERIMENTAL').toUpperCase();
+    
+    // Profile inputs
+    document.getElementById('profile-name').value = currentUser.name;
+    document.getElementById('profile-nickname').value = currentUser.nickname || '';
+    document.getElementById('profile-email').value = currentUser.email;
+
+    // Payment History Table
+    const historyRows = document.getElementById('payment-history-rows');
+    if (historyRows) {
+      if (currentUser.history && currentUser.history.length > 0) {
+        historyRows.innerHTML = currentUser.history.map(row => `
+          <tr class="border-b border-outline-variant/50">
+            <td class="py-4">${row.plan}</td>
+            <td class="py-4">${row.date}</td>
+            <td class="py-4">${row.value}</td>
+            <td class="py-4"><span class="text-emerald-500 font-bold uppercase">${row.status}</span></td>
+          </tr>
+        `).join('');
+      } else {
+        historyRows.innerHTML = `
+          <tr>
+            <td colspan="4" class="py-6 text-center text-on-surface-variant italic">Nenhum pagamento registrado.</td>
+          </tr>
+        `;
+      }
+    }
+  }
+
+  function switchTab(tabId) {
+    // Hide all tabs
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+    // De-activate all tab buttons
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.classList.remove('bg-primary', 'text-white');
+      btn.classList.add('text-on-surface-variant');
+    });
+
+    // Show selected tab
+    document.getElementById('tab-content-' + tabId).classList.remove('hidden');
+    // Activate selected button
+    const activeBtn = document.getElementById('tab-btn-' + tabId);
+    activeBtn.classList.remove('text-on-surface-variant');
+    activeBtn.classList.add('bg-primary', 'text-white');
+  }
+
+  function reservarAula() {
+    const treino = currentUser.workouts || 'Aula Experimental';
+    alert(`Reserva efetuada para a próxima aula de ${treino} às 19:30!`);
+  }
+
+  function iniciarTreino() {
+    const treino = currentUser.workouts || 'Aula Experimental';
+    alert(`Seu cronômetro e ficha técnica de ${treino} foram iniciados. Vamos com tudo!`);
+  }
+
+  function handleLogout() {
+    localStorage.removeItem('siam_logged_in_user');
+    window.location.href = '../landing_page_siam_arena/code.html';
+  }
+
+  function handleUpdateProfile(event) {
+    event.preventDefault();
+    const newName = document.getElementById('profile-name').value.trim();
+    const newNickname = document.getElementById('profile-nickname').value.trim();
+    const newEmail = document.getElementById('profile-email').value.trim();
+
+    let users = JSON.parse(localStorage.getItem('siam_users')) || [];
+    
+    // Find in user database
+    const userIndex = users.findIndex(u => u.email.toLowerCase() === currentUser.email.toLowerCase());
+    
+    // Update active user object
+    currentUser.name = newName;
+    currentUser.nickname = newNickname;
+    currentUser.email = newEmail;
+
+    if (userIndex !== -1) {
+      users[userIndex].name = newName;
+      users[userIndex].nickname = newNickname;
+      users[userIndex].email = newEmail;
+      localStorage.setItem('siam_users', JSON.stringify(users));
+    }
+
+    localStorage.setItem('siam_logged_in_user', JSON.stringify(currentUser));
+    
+    renderUserData();
+    alert('Configurações do perfil salvas com sucesso!');
+  }
+</script>
+</body>
+</html>
